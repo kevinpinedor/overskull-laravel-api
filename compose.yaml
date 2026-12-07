@@ -1,0 +1,17 @@
+name: catalogo-vscode
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: catalogo
+      MYSQL_USER: catalogo
+      MYSQL_PASSWORD: catalogo_local
+      MYSQL_ROOT_PASSWORD: root_local
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - datos_mysql:/var/lib/mysql
+
+volumes:
+  datos_mysql:
